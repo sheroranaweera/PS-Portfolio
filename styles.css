@@ -1,0 +1,295 @@
+/* BASIC RESET */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    color: #f9fafb;
+    background: #262321;
+  }
+  
+  /* LAYOUT HELPERS */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  
+  /* HERO HEADER AREA (WITH BACKGROUND IMAGE) */
+  .hero {
+    position: relative;
+    min-height: 230px; /* slightly shorter so less empty space */
+    background-image: url("assets/images/header-bg.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  
+  /* dark gradient overlay on top of image */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.7),
+      rgba(0, 0, 0, 0.9)
+    );
+  }
+  
+  /* top bar: title + nav */
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 18px;
+  }
+  
+  /* main hero title (used on home + lecture pages) */
+  .site-title {
+    font-size: 2.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  
+  /* top-right navigation in hero */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem; /* space between "BACK TO PORTFOLIO" and "LECTURE 02" etc */
+  }
+  
+  .nav a {
+    color: #f9fafb;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+  
+  .nav a:hover {
+    opacity: 1;
+  }
+  
+  /* intro paragraph inside hero (home page only) */
+  .hero-intro {
+    margin-top: 16px;
+    padding-bottom: 18px;
+  }
+  
+  .intro-text {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    text-align: center;
+    color: #f9fafb;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  
+  /* MAIN DARK BG BEHIND CARDS AND CONTENT */
+  .main-bg {
+    background: #262321;
+    min-height: 60vh;
+  }
+  
+  /* GENERIC SECTION SPACING */
+  .section {
+    padding: 28px 0;
+  }
+  
+  /* portfolio section with video background */
+  .cards-section {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* full-section background video behind cards */
+  .cards-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  
+  /* CARD GRID – 3 PER ROW ON DESKTOP */
+  .card-grid {
+    position: relative;
+    z-index: 1; /* keep cards above video */
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.2rem;      /* distance between cards */
+    margin-top: 10px; /* pulls cards close to hero */
+  }
+  
+  /* individual card */
+  .card {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #111827;
+    text-decoration: none;
+  
+    /* smooth “iOS style” animation */
+    transform: translateY(0) scale(1);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    transition:
+      transform 0.28s ease,
+      box-shadow 0.28s ease,
+      filter 0.28s ease;
+  }
+  
+  /* card pop effect on hover */
+  .card:hover {
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+    filter: brightness(1.02);
+  }
+  
+  /* card image */
+  .card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.28s ease;
+  }
+  
+  /* slight dim on hover to push text forward */
+  .card:hover img {
+    opacity: 0.96;
+  }
+  
+  /* bottom gradient so text is always readable */
+  .card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 45%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.9),
+      rgba(0, 0, 0, 0.05)
+    );
+    pointer-events: none;
+  }
+  
+  /* label on top of gradient */
+  .card-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    padding: 0.5rem 0.9rem;
+    text-align: center;
+    color: #f9fafb;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+  }
+  
+  /* CONTENT SECTIONS (for lecture pages) */
+  .content-section {
+    color: #e5e7eb;
+  }
+  
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .content-section h4 {
+    font-size: 1rem;
+    margin-top: 0.8rem;
+    margin-bottom: 0.3rem;
+  }
+  
+  .content-section p {
+    max-width: 720px;
+    margin-bottom: 0.4rem;
+  }
+  
+  .content-section ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 0.4rem;
+  }
+  
+  /* FOOTER */
+  .footer {
+    background: #171413;
+    padding: 20px 0;
+    color: #9ca3af;
+  }
+  
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .footer-name {
+    font-size: 0.95rem;
+  }
+  
+  .footer-subtitle {
+    font-size: 0.8rem;
+  }
+  
+  .footer-links a {
+    color: #9ca3af;
+    text-decoration: none;
+    margin-left: 0.8rem;
+    font-size: 0.85rem;
+  }
+  
+  .footer-links a:hover {
+    color: #f9fafb;
+  }
+  
+  /* RESPONSIVE: fewer columns on small screens */
+  @media (max-width: 900px) {
+    .hero {
+      min-height: 210px;
+    }
+  
+    .site-title {
+      font-size: 2rem;
+    }
+  
+    .nav {
+      display: none; /* hide nav on small screens if you want */
+    }
+  
+    .card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .card-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  
+    .card img {
+      height: 220px;
+    }
+  
+    .intro-text {
+      font-size: 0.95rem;
+    }
+  }
+  
